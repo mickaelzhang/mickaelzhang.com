@@ -1,4 +1,3 @@
-
 import { css } from '../styled-system/css'
 
 function App() {
@@ -49,7 +48,7 @@ function App() {
 
           <h1
             className={css({
-              fontSize: "6xl",
+              fontSize: '6xl',
               fontWeight: 'medium',
               letterSpacing: '-0.045em',
               lineHeight: '1.1',
@@ -69,9 +68,9 @@ function App() {
               mb: '10',
             })}
           >
-            Senior software engineer based in London.
-            Interested in thoughtful interfaces, technology,
-            photography and the details of everyday life.
+            Senior software engineer based in London. Interested in thoughtful
+            interfaces, technology, photography and the details of everyday
+            life.
           </p>
 
           <div className={css({ display: 'flex', gap: '4', flexWrap: 'wrap' })}>
