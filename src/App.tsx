@@ -13,36 +13,20 @@ function App() {
     >
       <div
         className={css({
+          pt: 20,
           maxWidth: '900px',
           mx: 'auto',
         })}
       >
-        <header
-          className={css({
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            mb: '24',
-          })}
-        >
-          <span className={css({ fontWeight: 'bold', fontSize: 'lg' })}>
-            MZ.
-          </span>
-
-          <span className={css({ fontSize: 'sm', color: '#77776f' })}>
-            Software Engineer · London
-          </span>
-        </header>
-
         <section>
           <p
             className={css({
               color: '#77776f',
               fontSize: 'sm',
-              mb: '5',
+              mb: 1,
             })}
           >
-            HELLO, I'M MICKAEL
+            Hi, I'm Mickael
           </p>
 
           <h1
@@ -52,10 +36,10 @@ function App() {
               letterSpacing: '-0.045em',
               lineHeight: '1.1',
               maxWidth: '750px',
-              mb: '8',
+              mb: 4,
             })}
           >
-            Building things for the web, with care and curiosity.
+            I build thoughtful interfaces for complex products.
           </h1>
 
           <p
@@ -64,57 +48,50 @@ function App() {
               fontSize: 'lg',
               lineHeight: '1.8',
               maxWidth: '550px',
-              mb: '10',
+              mb: 6,
             })}
           >
-            Senior software engineer based in London. Interested in thoughtful
-            interfaces, technology, photography and the details of everyday
-            life.
+            I'm a Senior Software Engineer interested in the intersection of
+            frontend engineering, UX and product design. I enjoy tackling
+            complex interaction problems and building intuitive experiences that
+            make powerful tools easier to use.
           </p>
-
-          <div className={css({ display: 'flex', gap: '4', flexWrap: 'wrap' })}>
-            <a
-              href="mailto:hello@example.com"
+          <div
+            className={css({
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            })}
+          >
+            <div
               className={css({
-                bg: '#242420',
-                color: 'white',
-                px: '6',
-                py: '3',
-                borderRadius: 'md',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                color: 'fg.muted',
                 fontSize: 'sm',
-                _hover: { bg: '#44443e' },
               })}
             >
-              Get in touch ↗
-            </a>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
 
-            <a
-              href="https://github.com"
-              className={css({
-                border: '1px solid #d8d6cf',
-                px: '6',
-                py: '3',
-                borderRadius: 'md',
-                fontSize: 'sm',
-                _hover: { bg: '#eeede8' },
-              })}
-            >
-              GitHub ↗
-            </a>
+              <span>London, UK</span>
+            </div>
           </div>
         </section>
-
-        <footer
-          className={css({
-            mt: '32',
-            pt: '6',
-            borderTop: '1px solid #deddd6',
-            color: '#99978e',
-            fontSize: 'xs',
-          })}
-        >
-          © 2026 Mickael Zhang
-        </footer>
       </div>
     </main>
   )
