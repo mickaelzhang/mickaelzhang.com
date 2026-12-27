@@ -1,13 +1,26 @@
-import { defineConfig } from "@pandacss/dev";
+import { defineConfig } from '@pandacss/dev'
 
 export default defineConfig({
-  presets: ["@pandacss/preset-base", "@pandacss/preset-panda"],
+  presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
   preflight: true,
-  include: ["./src/**/*.{js,jsx,ts,tsx}"],
+  include: ['./src/**/*.{js,jsx,ts,tsx}'],
   exclude: [],
   jsxFramework: 'react',
   theme: {
-    extend: {},
+    extend: {
+      tokens: {
+        fonts: {
+          sans: {
+            value: 'Inter Variable, sans-serif',
+          },
+        },
+      },
+    },
   },
-  outdir: "styled-system",
-});
+  globalCss: {
+    html: {
+      '--global-font-body': '"Inter Variable", sans-serif',
+    },
+  },
+  outdir: 'styled-system',
+})

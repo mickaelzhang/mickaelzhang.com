@@ -7,7 +7,6 @@ function App() {
         minHeight: '100vh',
         bg: '#f8f7f4',
         color: '#242420',
-        fontFamily: 'system-ui, sans-serif',
         px: { base: '6', md: '12' },
         py: '16',
       })}
