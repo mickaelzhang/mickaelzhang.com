@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "composite": true,
+    "types": ["node"],
+    "emitDeclarationOnly": true
+  },
+  "include": [
+    "vite.config.ts",
+    "panda.config.ts"
+  ]
+}
