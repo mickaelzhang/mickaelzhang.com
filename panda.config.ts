@@ -1,4 +1,4 @@
-import { defineConfig } from '@pandacss/dev'
+import { defineConfig } from '@pandacss/dev';
 
 export default defineConfig({
   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
@@ -23,4 +23,4 @@ export default defineConfig({
     },
   },
   outdir: 'styled-system',
-})
+});

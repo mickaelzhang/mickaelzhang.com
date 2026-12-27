@@ -1,4 +1,4 @@
-import { css } from '../styled-system/css'
+import { css } from '../styled-system/css';
 
 function App() {
   return (
@@ -94,7 +94,7 @@ function App() {
         </section>
       </div>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

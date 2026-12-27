@@ -13,8 +13,5 @@
     "types": ["node"],
     "emitDeclarationOnly": true
   },
-  "include": [
-    "vite.config.ts",
-    "panda.config.ts"
-  ]
+  "include": ["vite.config.ts", "panda.config.ts"]
 }
