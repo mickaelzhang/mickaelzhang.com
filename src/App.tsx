@@ -1,19 +1,11 @@
 import { css } from '../styled-system/css';
+import { AppContainer } from './components/AppContainer';
 
 function App() {
   return (
-    <main
-      className={css({
-        minHeight: '100vh',
-        bg: '#f8f7f4',
-        color: '#242420',
-        px: { base: '6', md: '12' },
-        py: '16',
-      })}
-    >
+    <AppContainer>
       <div
         className={css({
-          pt: 20,
           maxWidth: '900px',
           mx: 'auto',
         })}
@@ -23,7 +15,7 @@ function App() {
             className={css({
               color: '#77776f',
               fontSize: 'sm',
-              mb: 1,
+              mb: 2,
             })}
           >
             Hi, I'm Mickael
@@ -31,12 +23,13 @@ function App() {
 
           <h1
             className={css({
-              fontSize: '6xl',
+              fontFamily: 'heading',
+              fontSize: { base: '5xl', md: '6xl' },
               fontWeight: 'medium',
               letterSpacing: '-0.045em',
               lineHeight: '1.1',
               maxWidth: '750px',
-              mb: 4,
+              mb: 2,
             })}
           >
             I build thoughtful interfaces for complex products.
@@ -45,7 +38,7 @@ function App() {
           <p
             className={css({
               color: '#77776f',
-              fontSize: 'lg',
+              fontSize: 'md',
               lineHeight: '1.8',
               maxWidth: '550px',
               mb: 6,
@@ -93,7 +86,7 @@ function App() {
           </div>
         </section>
       </div>
-    </main>
+    </AppContainer>
   );
 }
 

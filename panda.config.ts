@@ -10,6 +10,9 @@ export default defineConfig({
     extend: {
       tokens: {
         fonts: {
+          heading: {
+            value: '"Newsreader Variable", serif',
+          },
           sans: {
             value: 'Inter Variable, sans-serif',
           },
@@ -20,6 +23,14 @@ export default defineConfig({
   globalCss: {
     html: {
       '--global-font-body': '"Inter Variable", sans-serif',
+    },
+
+    '@keyframes grain': {
+      '0%': { transform: 'translate(0, 0)' },
+      '25%': { transform: 'translate(2%, -2%)' },
+      '50%': { transform: 'translate(-2%, 2%)' },
+      '75%': { transform: 'translate(2%, 2%)' },
+      '100%': { transform: 'translate(-2%, -2%)' },
     },
   },
   outdir: 'styled-system',
