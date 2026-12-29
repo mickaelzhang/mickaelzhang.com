@@ -88,6 +88,20 @@ export function HomePage() {
             </div>
           </div>
         </section>
+        {/* Keeping photography page hidden for now of navigation */}
+        {/* <nav className={css({ mt: 10 })}>
+          <Link
+            to="/photography"
+            className={css({
+              color: 'black',
+              fontSize: 'sm',
+              textDecoration: 'underline',
+              textUnderlineOffset: '4px',
+            })}
+          >
+            Photography →
+          </Link>
+        </nav> */}
       </div>
     </AppContainer>
   );
