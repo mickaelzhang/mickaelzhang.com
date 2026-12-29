@@ -44,10 +44,23 @@ const RouterLink = createLink(LinkAnchor);
 type ExternalLinkProps = ComponentPropsWithRef<'a'> & {
   href: string;
   to?: never;
+  email?: never;
+};
+type EmailLinkProps = Omit<ComponentPropsWithRef<'a'>, 'href'> & {
+  email: string;
+  href?: never;
+  to?: never;
 };
 type InternalLinkProps = Parameters<typeof RouterLink>[0];
 
-function LinkComponent(props: ExternalLinkProps | InternalLinkProps) {
+function LinkComponent(
+  props: ExternalLinkProps | EmailLinkProps | InternalLinkProps,
+) {
+  if ('email' in props && typeof props.email === 'string') {
+    const { email, ...anchorProps } = props;
+    return <LinkAnchor {...anchorProps} href={`mailto:${email}`} />;
+  }
+
   if ('href' in props && typeof props.href === 'string') {
     return <LinkAnchor {...(props as ExternalLinkProps)} />;
   }
@@ -56,4 +69,4 @@ function LinkComponent(props: ExternalLinkProps | InternalLinkProps) {
 }
 
 export const Link = LinkComponent as typeof RouterLink &
-  ((props: ExternalLinkProps) => React.ReactElement);
+  ((props: ExternalLinkProps | EmailLinkProps) => React.ReactElement);

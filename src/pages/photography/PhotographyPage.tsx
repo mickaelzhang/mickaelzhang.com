@@ -1,6 +1,7 @@
 import { css } from '../../../styled-system/css';
 import { AppContainer } from '../../components/AppContainer';
 import { Link } from '../../components/Link';
+import { INSTAGRAM_URL } from '../../constants/contact';
 
 import { photos, type Photo } from './photos';
 
@@ -64,7 +65,15 @@ export function PhotographyPage() {
             I’ve always enjoyed taking photos on my phone, and I decided to buy
             my first camera back in 2024. Since then, I’ve been taking it along
             on travels and out on the street. Here are a few of my favourite
-            shots from the past couple of years.
+            shots from the past couple of years. You can see more on{' '}
+            <Link
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </Link>
+            .
           </p>
         </header>
 

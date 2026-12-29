@@ -21,7 +21,9 @@ export function AppContainer({ children }: AppContainerProps) {
         bg: '#f8f7f4',
       })}
     >
-      <main className={css({ position: 'relative', zIndex: 1 })}>{children}</main>
+      <main className={css({ position: 'relative', zIndex: 1 })}>
+        {children}
+      </main>
       <GrainOverlay />
     </div>
   );
