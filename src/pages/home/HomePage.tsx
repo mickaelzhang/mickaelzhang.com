@@ -22,25 +22,12 @@ export function HomePage() {
             className={css({
               color: 'black',
               fontSize: 'md',
+              fontWeight: 'semibold',
               mb: 12,
             })}
           >
             Mickael Zhang
           </div>
-
-          <h1
-            className={css({
-              fontFamily: 'heading',
-              fontSize: '5xl',
-              fontWeight: 'medium',
-              letterSpacing: '-0.04em',
-              lineHeight: '1.1',
-              maxWidth: '750px',
-              mb: 2,
-            })}
-          >
-            I build thoughtful interfaces for complex products.
-          </h1>
 
           <p
             className={css({
@@ -50,17 +37,17 @@ export function HomePage() {
               mb: 6,
             })}
           >
-            I'm a Senior Software Engineer interested in the intersection of
-            frontend engineering, UX and product design. I enjoy tackling
-            complex interaction problems and building intuitive experiences that
-            make powerful tools easier to use.
+            I'm a Software Engineer interested in the intersection of frontend
+            engineering, UX, and product design. I enjoy solving complex
+            interaction problems and making powerful tools easier to use.
           </p>
           <div
             className={css({
               display: 'flex',
-              alignItems: 'center',
+              flexDirection: { base: 'column', md: 'row' },
+              alignItems: { md: 'center' },
               flexWrap: 'wrap',
-              gap: 8,
+              gap: { base: 2, md: 8 },
             })}
           >
             <div
