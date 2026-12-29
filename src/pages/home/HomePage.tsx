@@ -1,5 +1,6 @@
 import { css } from '../../../styled-system/css';
 import { AppContainer } from '../../components/AppContainer';
+import { BriefcaseIcon, MapPinIcon } from '../../components/icons';
 
 export function HomePage() {
   return (
@@ -53,7 +54,8 @@ export function HomePage() {
             className={css({
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 8,
             })}
           >
             <div
@@ -65,21 +67,22 @@ export function HomePage() {
                 fontSize: 'sm',
               })}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-                <circle cx="12" cy="10" r="2.5" />
-              </svg>
+              <BriefcaseIcon size={14} />
+              <span>
+                Currently working at{' '}
+                <span className={css({ fontWeight: 'semibold' })}>Userled</span>
+              </span>
+            </div>
+            <div
+              className={css({
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                color: 'fg.muted',
+                fontSize: 'sm',
+              })}
+            >
+              <MapPinIcon size={14} />
 
               <span>London, UK</span>
             </div>
