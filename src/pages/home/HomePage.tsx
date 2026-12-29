@@ -1,6 +1,7 @@
 import { css } from '../../../styled-system/css';
 import { AppContainer } from '../../components/AppContainer';
 import { BriefcaseIcon, MapPinIcon } from '../../components/icons';
+import { Link } from '../../components/Link';
 
 export function HomePage() {
   return (
@@ -70,7 +71,14 @@ export function HomePage() {
               <BriefcaseIcon size={14} />
               <span>
                 Currently working at{' '}
-                <span className={css({ fontWeight: 'semibold' })}>Userled</span>
+                <Link
+                  href="https://userled.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={css({ fontWeight: 'semibold' })}
+                >
+                  Userled
+                </Link>
               </span>
             </div>
             <div

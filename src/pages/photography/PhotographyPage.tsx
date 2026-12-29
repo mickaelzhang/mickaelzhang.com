@@ -1,7 +1,6 @@
-import { Link } from '@tanstack/react-router';
-
 import { css } from '../../../styled-system/css';
 import { AppContainer } from '../../components/AppContainer';
+import { Link } from '../../components/Link';
 
 import { photos, type Photo } from './photos';
 
@@ -38,8 +37,6 @@ export function PhotographyPage() {
             className={css({
               color: 'fg.muted',
               fontSize: 'sm',
-              textDecoration: 'none',
-              _hover: { textDecoration: 'underline' },
             })}
           >
             ← Mickael Zhang
