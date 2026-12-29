@@ -1,3 +1,5 @@
+import { useSearch } from '@tanstack/react-router';
+
 import { css } from '../../../styled-system/css';
 import { AppContainer } from '../../components/AppContainer';
 import { BriefcaseIcon, MapPinIcon } from '../../components/icons';
@@ -8,7 +10,11 @@ import {
   LINKEDIN_URL,
 } from '../../constants/contact';
 
+import { PhotographySectionLink } from './PhotographySectionLink';
+
 export function HomePage() {
+  const { photography } = useSearch({ from: '/' });
+
   return (
     <AppContainer>
       <div
@@ -126,20 +132,24 @@ export function HomePage() {
             </div>
           </nav>
         </section>
-        {/* Keeping photography page hidden for now of navigation */}
-        {/* <nav className={css({ mt: 10 })}>
-          <Link
-            to="/photography"
-            className={css({
-              color: 'black',
-              fontSize: 'sm',
-              textDecoration: 'underline',
-              textUnderlineOffset: '4px',
-            })}
-          >
-            Photography →
-          </Link>
-        </nav> */}
+        {photography && (
+          <section className={css({ mt: 12 })} aria-labelledby="side-quests">
+            <h2
+              id="side-quests"
+              className={css({
+                color: 'fg.muted',
+                fontSize: 'xs',
+                fontWeight: 'normal',
+                letterSpacing: 'wider',
+                textTransform: 'uppercase',
+                mb: 3,
+              })}
+            >
+              Side quests
+            </h2>
+            <PhotographySectionLink />
+          </section>
+        )}
       </div>
     </AppContainer>
   );

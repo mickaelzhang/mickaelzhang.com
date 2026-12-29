@@ -5,9 +5,10 @@ export interface Photo {
   width: number;
   height: number;
   location: string;
+  useForPreview?: boolean;
 }
 
-export const photos: Photo[] = [
+export const PHOTOS: Photo[] = [
   {
     src: '/photography/wenzhou.avif',
     title: 'Wenzhou',
@@ -15,6 +16,7 @@ export const photos: Photo[] = [
     width: 2654,
     height: 3317,
     location: 'Wenzhou',
+    useForPreview: true,
   },
   {
     src: '/photography/mono-lisa.avif',
@@ -39,6 +41,7 @@ export const photos: Photo[] = [
     width: 3841,
     height: 4801,
     location: 'Essaouira',
+    useForPreview: true,
   },
 
   {
@@ -48,6 +51,7 @@ export const photos: Photo[] = [
     width: 3790,
     height: 4738,
     location: 'London',
+    useForPreview: true,
   },
   {
     src: '/photography/ninhbinh.avif',
@@ -58,3 +62,5 @@ export const photos: Photo[] = [
     location: 'Ninh Binh',
   },
 ];
+
+export const FEATURED_PHOTOS = PHOTOS.filter((photo) => photo.useForPreview);

@@ -1,23 +1,18 @@
 import { css } from '../../../styled-system/css';
 import { AppContainer } from '../../components/AppContainer';
 import { Link } from '../../components/Link';
+import { PhotographyImage } from '../../components/PhotographyImage';
 import { INSTAGRAM_URL } from '../../constants/contact';
 
-import { photos, type Photo } from './photos';
+import { PHOTOS, type Photo } from './photos';
 
 function Photograph({ photo }: { photo: Photo }) {
   return (
     <figure className={css({ margin: 0, minWidth: 0 })}>
-      <img
+      <PhotographyImage
         src={photo.src}
         alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        className={css({
-          display: 'block',
-          width: '100%',
-          height: 'auto',
-        })}
+        style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
       />
     </figure>
   );
@@ -25,8 +20,8 @@ function Photograph({ photo }: { photo: Photo }) {
 
 export function PhotographyPage() {
   const columns = [
-    photos.filter((_, index) => index % 2 === 0),
-    photos.filter((_, index) => index % 2 !== 0),
+    PHOTOS.filter((_, index) => index % 2 === 0),
+    PHOTOS.filter((_, index) => index % 2 !== 0),
   ];
 
   return (
