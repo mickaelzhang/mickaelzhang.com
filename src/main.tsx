@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
+import { RouterProvider } from '@tanstack/react-router';
+
+import { router } from './router';
 
 import '@fontsource-variable/inter';
 import '@fontsource-variable/newsreader';
@@ -10,6 +12,6 @@ ReactDOM.createRoot(
   document.getElementById('root') as ReactDOM.Container,
 ).render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </React.StrictMode>,
 );

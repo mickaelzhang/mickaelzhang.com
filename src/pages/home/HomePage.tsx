@@ -1,7 +1,7 @@
-import { css } from '../styled-system/css';
-import { AppContainer } from './components/AppContainer';
+import { css } from '../../../styled-system/css';
+import { AppContainer } from '../../components/AppContainer';
 
-function App() {
+export function HomePage() {
   return (
     <AppContainer>
       <div
@@ -11,22 +11,22 @@ function App() {
         })}
       >
         <section>
-          <p
+          <div
             className={css({
-              color: '#77776f',
-              fontSize: 'sm',
-              mb: 2,
+              color: 'black',
+              fontSize: 'md',
+              mb: 12,
             })}
           >
-            Hi, I'm Mickael
-          </p>
+            Mickael Zhang
+          </div>
 
           <h1
             className={css({
               fontFamily: 'heading',
-              fontSize: { base: '5xl', md: '6xl' },
+              fontSize: '5xl',
               fontWeight: 'medium',
-              letterSpacing: '-0.045em',
+              letterSpacing: '-0.04em',
               lineHeight: '1.1',
               maxWidth: '750px',
               mb: 2,
@@ -37,7 +37,7 @@ function App() {
 
           <p
             className={css({
-              color: '#77776f',
+              color: 'GrayText',
               fontSize: 'md',
               lineHeight: '1.8',
               maxWidth: '550px',
@@ -89,5 +89,3 @@ function App() {
     </AppContainer>
   );
 }
-
-export default App;
