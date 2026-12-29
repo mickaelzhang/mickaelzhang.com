@@ -13,6 +13,7 @@ export function AppContainer({ children }: AppContainerProps) {
     <div
       className={css({
         position: 'relative',
+        isolation: 'isolate',
         minHeight: '100vh',
         px: { base: '6', md: '12' },
         pt: { base: 24, md: 40 },
@@ -20,8 +21,8 @@ export function AppContainer({ children }: AppContainerProps) {
         bg: '#f8f7f4',
       })}
     >
+      <main className={css({ position: 'relative', zIndex: 1 })}>{children}</main>
       <GrainOverlay />
-      <main>{children}</main>
     </div>
   );
 }
@@ -36,7 +37,7 @@ const canvasStyles = css({
   inset: 0,
   width: '100%',
   height: '100%',
-  zIndex: 10,
+  zIndex: 0,
   pointerEvents: 'none',
   opacity: GRAIN_CONFIG.opacity,
   mixBlendMode: 'soft-light',
