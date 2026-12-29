@@ -6,5 +6,28 @@
   "trailingComma": "all",
   "bracketSpacing": true,
   "arrowParens": "always",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "sortImports": {
+    "newlinesBetween": true,
+    "customGroups": [
+      {
+        "groupName": "assets",
+        "elementNamePattern": [
+          "**/*.css",
+          "**/*.scss",
+          "**/*.svg",
+          "**/*.json",
+          "**/*.png",
+          "**/*.jpg"
+        ]
+      }
+    ],
+    "groups": [
+      ["type-builtin", "value-builtin", "type-external", "value-external"],
+      ["type-parent", "value-parent"],
+      ["type-sibling", "value-sibling", "type-index", "value-index"],
+      "assets",
+      "unknown"
+    ]
+  }
 }
