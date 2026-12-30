@@ -13,12 +13,10 @@ export function AppContainer({ children }: AppContainerProps) {
     <div
       className={css({
         position: 'relative',
-        isolation: 'isolate',
         minHeight: '100vh',
         px: { base: '6', md: '12' },
         pt: { base: 24, md: 40 },
         pb: 16,
-        bg: '#f8f7f4',
       })}
     >
       <main className={css({ position: 'relative', zIndex: 1 })}>
@@ -35,7 +33,7 @@ const GRAIN_CONFIG = {
 };
 
 const canvasStyles = css({
-  position: 'fixed',
+  position: 'absolute',
   inset: 0,
   width: '100%',
   height: '100%',
@@ -61,52 +59,74 @@ function GrainOverlay() {
     const frameInterval = 1000 / GRAIN_CONFIG.fps;
 
     const resize = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      const container = canvas.parentElement;
+      if (!container) return;
 
-      const scale = Math.min(window.devicePixelRatio || 1, 1);
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      if (!width || !height) return;
 
-      canvas.width = Math.ceil(width * scale);
-      canvas.height = Math.ceil(height * scale);
+      // Keep long pages within mobile canvas size and memory limits.
+      const scale = Math.min(
+        1,
+        4096 / width,
+        4096 / height,
+        Math.sqrt(4_000_000 / (width * height)),
+      );
+      const canvasWidth = Math.max(1, Math.floor(width * scale));
+      const canvasHeight = Math.max(1, Math.floor(height * scale));
+      if (
+        canvas.width === canvasWidth &&
+        canvas.height === canvasHeight &&
+        imageData
+      )
+        return;
+
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
 
       imageData = context.createImageData(canvas.width, canvas.height);
+      drawGrain();
+    };
+
+    const drawGrain = () => {
+      if (!imageData) return;
+      const pixels = imageData.data;
+
+      for (let i = 0; i < pixels.length; i += 4) {
+        const value = Math.random() * 255;
+
+        pixels[i] = value;
+        pixels[i + 1] = value;
+        pixels[i + 2] = value;
+        pixels[i + 3] = 255;
+      }
+
+      context.putImageData(imageData, 0, 0);
     };
 
     const render = (timestamp: number) => {
       if (timestamp - lastFrame >= frameInterval) {
-        const pixels = imageData.data;
-
-        for (let i = 0; i < pixels.length; i += 4) {
-          const value = Math.random() * 255;
-
-          pixels[i] = value;
-          pixels[i + 1] = value;
-          pixels[i + 2] = value;
-          pixels[i + 3] = 255;
-        }
-
-        context.putImageData(imageData, 0, 0);
+        drawGrain();
         lastFrame = timestamp;
       }
 
       animationFrame = requestAnimationFrame(render);
     };
 
+    const observer = new ResizeObserver(resize);
+    if (canvas.parentElement) observer.observe(canvas.parentElement);
     resize();
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    if (reducedMotion.matches) {
-      render(1000);
-    } else {
+    if (!reducedMotion.matches) {
       animationFrame = requestAnimationFrame(render);
     }
 
-    window.addEventListener('resize', resize);
-
     return () => {
       cancelAnimationFrame(animationFrame);
-      window.removeEventListener('resize', resize);
+      observer.disconnect();
     };
   }, []);
 
