@@ -61,6 +61,30 @@ export const PHOTOS: Photo[] = [
     height: 3598,
     location: 'Hoa Lu',
   },
+  {
+    fileName: 'essaouira-port-fisherman',
+    title: 'Essaouira Port Fisherman',
+    alt: 'A fisherman bends over crates at the port as gulls circle overhead',
+    width: 2400,
+    height: 1920,
+    location: 'Essaouira',
+  },
+  {
+    fileName: 'paris-river-group',
+    title: 'Paris River Group',
+    alt: 'A group relaxes beside the Seine with Parisian buildings across the water',
+    width: 2400,
+    height: 3000,
+    location: 'Paris',
+  },
+  {
+    fileName: 'rabat-pigeon-wall',
+    title: 'Rabat Pigeon Wall',
+    alt: 'A pigeon perches on a sunlit wall against a clear blue sky',
+    width: 2400,
+    height: 3000,
+    location: 'Rabat',
+  },
 ];
 
 export const FEATURED_PHOTOS = PHOTOS.filter((photo) => photo.useForPreview);
