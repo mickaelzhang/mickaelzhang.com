@@ -1,5 +1,5 @@
 export interface Photo {
-  src: string;
+  fileName: string;
   title: string;
   alt: string;
   width: number;
@@ -10,7 +10,7 @@ export interface Photo {
 
 export const PHOTOS: Photo[] = [
   {
-    src: '/photography/wenzhou.avif',
+    fileName: 'wenzhou-silhouette',
     title: 'Wenzhou',
     alt: 'A person walking through a warmly lit entrance on a dark street',
     width: 2654,
@@ -19,7 +19,7 @@ export const PHOTOS: Photo[] = [
     useForPreview: true,
   },
   {
-    src: '/photography/mono-lisa.avif',
+    fileName: 'mona-lisa',
     title: 'Mona Lisa',
     alt: 'A crowd of visitors holding up cameras in front of the Mona Lisa',
     width: 3075,
@@ -27,7 +27,7 @@ export const PHOTOS: Photo[] = [
     location: 'Louvre, Paris',
   },
   {
-    src: '/photography/beijing-airport.avif',
+    fileName: 'beijing-airport',
     title: 'Beijing Airport',
     alt: 'A traveller silhouetted against the windows of an airport terminal',
     width: 4927,
@@ -35,7 +35,7 @@ export const PHOTOS: Photo[] = [
     location: 'Beijing',
   },
   {
-    src: '/photography/essaouira-seagull.avif',
+    fileName: 'essaouira-seagull',
     title: 'Essaouira Seagull',
     alt: 'A gull in flight over the beach in warm evening light',
     width: 3841,
@@ -45,8 +45,8 @@ export const PHOTOS: Photo[] = [
   },
 
   {
-    src: '/photography/national-portrait-gallery.avif',
-    title: 'National Portrait Gallery',
+    fileName: 'national-gallery-the-ambassadors',
+    title: 'National Gallery - The Ambassadors',
     alt: 'A visitor standing in front of a large framed double portrait',
     width: 3790,
     height: 4738,
@@ -54,12 +54,12 @@ export const PHOTOS: Photo[] = [
     useForPreview: true,
   },
   {
-    src: '/photography/ninhbinh.avif',
-    title: 'Ninh Binh',
+    fileName: 'hoa-lu-night',
+    title: 'Hoa Lu Night',
     alt: 'A person sitting beside a warmly lit shop after dark',
     width: 2878,
     height: 3598,
-    location: 'Ninh Binh',
+    location: 'Hoa Lu',
   },
 ];
 

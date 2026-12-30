@@ -10,7 +10,8 @@ function Photograph({ photo }: { photo: Photo }) {
   return (
     <figure className={css({ margin: 0, minWidth: 0 })}>
       <PhotographyImage
-        src={photo.src}
+        fileName={photo.fileName}
+        displayMode="detailed"
         alt={photo.alt}
         style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
       />
@@ -57,10 +58,10 @@ export function PhotographyPage() {
               lineHeight: '1.8',
             })}
           >
-            I’ve always enjoyed taking photos on my phone, and I decided to buy
+            I’ve always enjoyed taking photos on my phone, so I decided to buy
             my first camera back in 2024. Since then, I’ve been taking it along
             on travels and out on the street. Here are a few of my favourite
-            shots from the past couple of years. You can see more on{' '}
+            shots from the past couple of years! You can see more on{' '}
             <Link
               href={INSTAGRAM_URL}
               target="_blank"
@@ -98,7 +99,7 @@ export function PhotographyPage() {
               )}
             >
               {column.map((photo) => (
-                <Photograph key={photo.src} photo={photo} />
+                <Photograph key={photo.fileName} photo={photo} />
               ))}
             </div>
           ))}

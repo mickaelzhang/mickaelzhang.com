@@ -4,10 +4,10 @@ import { css } from '../../../styled-system/css';
 import { PhotographyImage } from '../../components/PhotographyImage';
 
 interface PolaroidProps {
-  src: string;
+  fileName: string;
 }
 
-export function Polaroid({ src }: PolaroidProps) {
+export function Polaroid({ fileName }: PolaroidProps) {
   return (
     <RouterLink
       to="/photography"
@@ -26,7 +26,8 @@ export function Polaroid({ src }: PolaroidProps) {
       })}
     >
       <PhotographyImage
-        src={src}
+        fileName={fileName}
+        displayMode="preview"
         alt=""
         className={css({
           width: '100%',

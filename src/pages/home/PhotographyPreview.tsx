@@ -43,7 +43,7 @@ export function PhotographyPreview(props: PhotographyPreviewProps) {
       })}
     >
       {FEATURED_PHOTOS.map((photo) => (
-        <Polaroid key={photo.src} src={photo.src} />
+        <Polaroid key={photo.fileName} fileName={photo.fileName} />
       ))}
     </div>
   );
